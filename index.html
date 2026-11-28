@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socket Swap — cross-chain swaps via Socket V3</title>
+<meta name="description" content="A minimal Socket Swap V3 integration: quote and execute cross-chain swaps. The Socket Intents route is picked by default — that is the route that counts as Socket usage.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="2"/><path d="M8 18 L14 8 L20 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 14.5 H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <div>
+      <h1>Socket Swap</h1>
+      <p class="tagline">Cross-chain swaps on the Socket V3 engine — no markup, no API fee.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="backendBadge" class="badge" title="Which Socket backend this deployment talks to">backend: …</span>
+    <button id="connectBtn" class="btn primary">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="swapCard">
+    <div class="row">
+      <label class="field">
+        <span>From</span>
+        <div class="static-select">Base <span class="muted">· USDC</span></div>
+        <small class="muted">Origin chain is Base in v1.</small>
+      </label>
+      <div class="arrow" aria-hidden="true">→</div>
+      <label class="field">
+        <span>To</span>
+        <select id="destChain">
+          <option value="42161">Arbitrum · USDC</option>
+          <option value="999">HyperEVM · USDC</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span id="amountLabel">You pay</span>
+      <div class="amount-box">
+        <input id="amount" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false">
+        <span class="unit">USDC</span>
+      </div>
+      <small class="muted" id="amountHint">Amount of USDC sent from Base. A real swap costs $1–$2 plus Base gas.</small>
+    </label>
+
+    <div class="toggles">
+      <label class="toggle">
+        <input type="checkbox" id="fixedSwap">
+        <span>Fixed Swap — set the exact amount you receive</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="refuel">
+        <span>Refuel — top up destination gas in the same transaction</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="quoteBtn" class="btn primary">Get quotes</button>
+      <span id="quoteMeta" class="muted"></span>
+    </div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section class="card" id="routesCard" hidden>
+    <h2>Routes <span id="routeCount" class="muted"></span></h2>
+    <p id="socketNote" class="note" hidden></p>
+    <div id="routes"></div>
+  </section>
+
+  <section class="card" id="execCard" hidden>
+    <h2>Execute</h2>
+    <div id="selectedSummary" class="summary"></div>
+    <div class="actions">
+      <button id="swapBtn" class="btn primary big">Swap with Socket Intents</button>
+    </div>
+    <ol id="steps" class="steps"></ol>
+    <div id="txLinks"></div>
+  </section>
+
+  <section class="card explainer">
+    <h2>How to check a route really used Socket</h2>
+    <ol>
+      <li>Before swapping, the route's provider must say <strong>Socket Intents</strong> — this app picks that route by default. The highest-output route is often another bridge (e.g. LayerZero OFT), not Socket.</li>
+      <li>After the swap, check the origin transaction on the explorer. It must call the Allowance Holder <code>0x50c4…5909</code> and the Open Router <code>0x50cF…5c4a</code>.</li>
+      <li>If a route names CCTP, Across, Stargate or Hop directly with no Socket step, Socket was not involved — even if you started from a Socket-powered app.</li>
+    </ol>
+    <p class="muted">Quotes are free and need no wallet. Executing a swap needs your own wallet with USDC on Base plus a little ETH for gas. This app never holds your keys and never sees a private key. Approvals are for the exact swap amount only — never unlimited.</p>
+    <p class="muted">Built on Socket Swap V3 (<a href="https://docs.socket.tech" target="_blank" rel="noopener">docs.socket.tech</a>). Source: <a href="https://github.com/XirGabby/socket-swap" target="_blank" rel="noopener">github.com/XirGabby/socket-swap</a>. Not affiliated with Socket Inc. (socket.dev), a different company.</p>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
