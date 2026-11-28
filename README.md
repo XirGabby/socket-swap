@@ -3,7 +3,7 @@
 A minimal [Socket](https://docs.socket.tech) Swap V3 integration: quote and execute
 cross-chain swaps, with the **Socket Intents** route picked by default.
 
-Live: https://socket-swap.vercel.app
+Live: https://socket-swap-app.vercel.app
 
 ## What it does
 
