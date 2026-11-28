@@ -1,0 +1,1 @@
+{"description":"Minimal Socket Swap V3 integration — quote and execute cross-chain swaps, Socket Intents route by default.","engines":{"node":">=18"},"name":"socket-swap","private":true,"version":"0.1.0"}
